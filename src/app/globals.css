@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+/*
+  Design-System – inspiriert an ChatArmin:
+  professionelles Blau, viel Weißraum, klare Sans-Serif (Inter),
+  sanft abgerundete Cards, flaches Design + WhatsApp-Grün als Akzent.
+*/
+
+:root {
+  /* Neutrals */
+  --background: #f7f8fb;
+  --foreground: #0f1729;
+  --card: #ffffff;
+  --card-foreground: #0f1729;
+  --muted: #f1f3f9;
+  --muted-foreground: #64708a;
+  --border: #e6e9f2;
+  --input: #e2e6f0;
+  --ring: #2b52f0;
+
+  /* Brand blue */
+  --brand-50: #eef3ff;
+  --brand-100: #dde7ff;
+  --brand-200: #c2d3ff;
+  --brand-300: #9bb5ff;
+  --brand-400: #6d8dff;
+  --brand-500: #4667fb;
+  --brand-600: #2b52f0;
+  --brand-700: #1f3fd6;
+  --brand-800: #1d36ac;
+  --brand-900: #1d3488;
+
+  --primary: #2b52f0;
+  --primary-foreground: #ffffff;
+
+  /* WhatsApp accent */
+  --wa: #25d366;
+  --wa-dark: #128c7e;
+  --wa-deep: #075e54;
+  --wa-chat-bg: #e7ded4;
+  --wa-bubble-out: #d9fdd3;
+
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #e11d48;
+
+  --radius: 0.85rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-wa: var(--wa);
+  --color-wa-dark: var(--wa-dark);
+  --color-wa-deep: var(--wa-deep);
+  --color-wa-chat-bg: var(--wa-chat-bg);
+  --color-wa-bubble-out: var(--wa-bubble-out);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 0.25rem);
+  --radius-sm: calc(var(--radius) - 0.4rem);
+  --radius-xl: calc(var(--radius) + 0.35rem);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Utility helpers */
+.text-balance {
+  text-wrap: balance;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(43, 82, 240, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(43, 82, 240, 0.06) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.bg-hero-glow {
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgba(43, 82, 240, 0.14), transparent 70%),
+    radial-gradient(40% 40% at 85% 20%, rgba(37, 211, 102, 0.12), transparent 70%);
+}
+
+.wa-chat-pattern {
+  background-color: var(--wa-chat-bg);
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23000000' fill-opacity='0.03'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.shadow-soft {
+  box-shadow:
+    0 1px 2px rgba(15, 23, 41, 0.04),
+    0 8px 24px -12px rgba(15, 23, 41, 0.12);
+}
+
+.shadow-card {
+  box-shadow:
+    0 1px 3px rgba(15, 23, 41, 0.05),
+    0 1px 2px rgba(15, 23, 41, 0.03);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::selection {
+  background: var(--brand-200);
+  color: var(--brand-900);
+}
